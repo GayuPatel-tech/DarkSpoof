@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DARKSPOOF — OSINT Security Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700&family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <canvas id="binary-canvas"></canvas>
+
+    <nav>
+        <a class="nav-logo" href="#">DARK<span>SPOOF</span></a>
+    </nav>
+
+    <section class="hero">
+        <h1 class="hero-title"><span class="neon">DARK</span>SPOOF</h1>
+        
+        <div class="scan-box">
+            <div class="scan-line"></div>
+            <div class="scan-label">// TARGET DOMAIN SCANNER</div>
+            <div class="scan-input-row">
+                <input class="scan-input" id="domain-input" type="text" placeholder="example.com">
+                <button class="scan-btn" onclick="runRealScan()">SCAN →</button>
+            </div>
+            <p id="error-msg" class="error-text">! Domain not found or invalid input.</p>
+        </div>
+
+        <!-- THREAT INTEL DASHBOARD -->
+        <div id="intel-area" class="intel-card">
+            <h3>[ THREAT INTELLIGENCE DASHBOARD ]</h3>
+            <div class="intel-grid">
+                <div class="intel-box">
+                    <div class="label">DARK WEB INTELLIGENCE</div>
+                    <!-- 'v-leaked' status handles SECURE/CRITICAL -->
+                    <div id="v-leaked" class="value">WAITING...</div>
+                    <div id="v-auction-detail" class="sub">RANSOMWARE AUCTION STATUS</div>
+                </div>
+                <div class="intel-box">
+                    <div class="label">FAKE WEBSITES FOUND</div>
+                    <div id="v-fakes" class="fake-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: DETAILED THREAT REPORT BOX (Python mathi msg ahi avse) -->
+        <div id="intel-report-box" style="display:none; max-width:800px; margin: 20px auto; border: 2px solid #ff3c5a; padding: 20px; background: rgba(255, 60, 90, 0.1); border-radius: 8px; text-align: left;">
+            <h3 style="color: #ff3c5a; margin-top: 0; font-family: 'Orbitron'; font-size: 14px; letter-spacing: 2px;">
+                [!] THREAT ANALYSIS REPORT
+            </h3>
+            <p id="v-intel-msg" style="color: #eee; font-family: 'Share Tech Mono'; font-size: 1.1em; line-height: 1.6; margin: 15px 0;"></p>
+            
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+                <div>
+                    <span style="color: #888; font-size: 12px; display: block;">THREAT ACTOR</span>
+                    <span id="v-actor-name" style="color: #ff3c5a; font-weight: bold; font-size: 1.2em;"></span>
+                </div>
+                <div style="text-align: right;">
+                    <span style="color: #888; font-size: 12px; display: block;">DEADLINE</span>
+                    <span id="v-timer" style="color: #39ff14; font-family: 'Share Tech Mono'; font-size: 1.2em;"></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RESULT CARDS -->
+        <div class="results-grid" id="results-area">
+            <div class="res-card">
+                <div class="card-dot"></div>
+                <h3>SPF RECORD</h3>
+                <p class="status" id="v-spf">Waiting...</p>
+            </div>
+            <div class="res-card">
+                <div class="card-dot"></div>
+                <h3>DMARC POLICY</h3>
+                <p class="status" id="v-dmarc">Waiting...</p>
+            </div>
+        </div>
+
+        <!-- SILENT HACKER TERMINAL -->
+        <div id="hacker-terminal" style="display:none; max-width:650px; margin:30px auto; background:#000; border:1px solid #222; padding:15px; text-align:left; font-family:'Share Tech Mono'; height:150px; overflow-y:auto; border-radius:5px;">
+            <div style="color:var(--neon); font-size:12px; border-bottom:1px solid #111; padding-bottom:5px; margin-bottom:10px;">
+                [ TERMINAL LOGS: SPOOF-ENGINE v1.0 ]
+            </div>
+            <div id="terminal-content" style="color:#00ff00; font-size:13px; line-height:1.6;"></div>
+        </div>
+
+        <!-- DYNAMIC HISTORY TABLE -->
+        <div class="history-container">
+            <h3>[ SCAN HISTORY FROM DATABASE ]</h3>
+            <table id="history-table">
+                <thead>
+                    <tr><th>Domain</th><th>Risk</th><th>Leaks</th><th>Time</th></tr>
+                </thead>
+                <tbody id="history-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

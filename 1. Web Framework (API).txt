@@ -1,0 +1,26 @@
+1. Web Framework (API)
+Flask
+
+Flask-CORS
+
+2. Networking & Security (OSINT)
+dnspython (SPF/DMARC check mate)
+
+python-whois (Domain info mate)
+
+requests (API calls & Data leak check mate)
+
+socket (IP lookup mate)
+
+3. Database (MySQL)
+Flask-SQLAlchemy
+
+mysql-connector-python
+
+API banva mate:
+1.first to API route banvo pade se
+2.User pase thi Data levo padese
+3.Logic processing(DNS,SPF,DMARC)
+4.API hamesha JSON format ma data return kare che, jethi koi pan frontend (React, HTML, ya Mobile App) ene samji shake.
+
+20:13 90% charing
